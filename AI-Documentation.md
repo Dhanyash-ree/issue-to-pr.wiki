@@ -1,78 +1,77 @@
-# Project Overview
+# Issue-to-PR AI
 
-Issue-to-PR is a web-based tool designed to help developers automate the process of creating pull requests. The tool utilizes AI to analyze issues, identify potential problems, and suggest improvements.
+## Project Overview
+
+Issue-to-PR AI is a web application that utilizes AI and machine learning to enhance the process of creating pull requests in GitHub. The main features include:
+
+1. **Automated Pull Request Analysis:** The application uses natural language processing (NLP) and machine learning algorithms to analyze code changes, providing insights into potential issues or improvements.
+2. **User-Friendly Interface:** A simple and intuitive web interface allows users to create pull requests easily without needing extensive technical knowledge.
+3. **Integration with GitHub:** The application seamlessly integrates with GitHub, making it easy for developers to submit their changes directly from the web.
 
 ## Features
 
-1. **Automatic Issue Analysis**: AI algorithms analyze the content of issues to detect patterns and potential issues.
-2. **Improvement Suggestions**: Based on the analysis, AI suggests solutions or proposed changes to improve the code.
-3. **Code Review Assistance**: The tool provides feedback to developers about their contributions, helping them refine their code for better quality.
+- **Code Analysis:** Analyzes code changes for potential issues or improvements.
+- **Pull Request Submission:** Easy submission of pull requests via the web interface.
+- **User Authentication:** Supports user authentication using GitHub OAuth.
+- **Real-time Updates:** Provides real-time updates on the analysis results.
 
 ## File Structure
 
+The project is structured as follows:
+
 ```
 repos/
-├── issue-to-pr/
-│   ├── app.js
-│   ├── contact.html
-│   ├── Contact.html
-│   ├── index.html
-│   ├── navbar.js
-│   ├── script.js
-│   ├── signup.html
-│   └── style.css
-└── README.md
+├── app.js
+├── contact.html
+├── Contact.html
+├── index.html
+├── Login.html
+└── navbar.js
+└── script.js
+└── signup.html
+└── style.css
 ```
 
-## How it Works
+### How it Works
 
-1. **App Initialization**:
-   - The `app.js` file sets up the Express server and defines routes for different functionalities.
+1. **Code Analysis:**
+   - The `app.js` file sets up an Express server and defines routes for user-related operations.
+   - The `/users` route handles HTTP requests to create or retrieve user profiles.
 
-2. **User Routes**:
-   - The `userRoutes` module contains routes for managing user data, such as authentication and registration.
-   - These routes are imported into the main application to handle user interactions.
+2. **Pull Request Submission:**
+   - The `index.html` file contains the main page of the application, including a form for submitting pull requests.
+   - The `script.js` file manages the form submission process and communicates with the server using AJAX.
 
-3. **Contact Us Page**:
-   - The `contact.html` file provides a form for users to contact the team. It includes fields for name, email, and phone number, along with validation using regular expressions.
-   - The HTML page also includes a JavaScript file (`script.js`) that handles form submissions.
+3. **User Authentication:**
+   - The `signup.html` file allows users to register and log in to the application.
+   - The `navbar.js` file handles the navigation links on the main page, which are dynamically added based on user authentication status.
 
-4. **Homepage**:
-   - The `index.html` file is the main entry point of the application. It displays a welcome message and provides links to other pages such as "Home" and "About Us".
-   - The HTML file includes a CSS file (`style.css`) that styles the homepage.
-
-5. **Navbar Module**:
-   - The `navbar.js` file manages the navigation bar on the website. It loads the navbar content dynamically when the page is loaded.
-   - This module is imported into the main application to handle the navbar functionality.
-
-6. **Script and Style Files**:
-   - The `script.js` and `style.css` files are used to add interactivity and styling to the application. They are imported into the HTML files to enhance user experience.
+4. **Real-time Updates:**
+   - The application uses server-side rendering (SSR) to ensure that the interface is rendered quickly even when the analysis results are being fetched from the server.
+   - Real-time updates can be achieved by periodically fetching new data from the server and updating the UI accordingly.
 
 ## Usage Instructions
 
-1. **Clone the Repository**:
-   ```
-   git clone https://github.com/yourusername/issue-to-pr.git
-   ```
-
-2. **Install Dependencies**:
-   ```
-   cd issue-to-pr
-   npm install
+1. **Install Dependencies:**
+   ```bash
+   npm install express axios
    ```
 
-3. **Start the Server**:
-   ```
+2. **Run the Server:**
+   ```bash
    node app.js
    ```
 
-4. **Access the Application**:
-   Open a web browser and navigate to `http://localhost:3000`. You will see the homepage with links to "Home" and "About Us".
+3. **Access the Application:**
+   Open a web browser and navigate to `http://localhost:3000`.
 
-5. **Contact Us**: Click on the "Contact Us" link on the navbar to submit your feedback.
+4. **Create a Pull Request:**
+   Use the provided form on the main page to submit your code changes.
 
-6. **Signup Page**: Click on the "Sign Up" button on the homepage to access the signup form.
+5. **Login and Sign Up:**
+   Navigate to the appropriate pages to create an account and log in using GitHub OAuth.
 
-7. **Login/Logout**: Once signed in, you can access other pages such as "Home" and "About Us".
+6. **Real-time Updates:**
+   The application will automatically update the analysis results as they are available from the server.
 
-By following these steps, you can set up and run the Issue-to-PR application locally.
+By following these steps, you can effectively use Issue-to-PR AI to improve your workflow and enhance the quality of your code contributions.
