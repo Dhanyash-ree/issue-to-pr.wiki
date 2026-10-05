@@ -2,76 +2,100 @@
 
 ## Project Overview
 
-Issue-to-PR AI is a web application that utilizes AI and machine learning to enhance the process of creating pull requests in GitHub. The main features include:
-
-1. **Automated Pull Request Analysis:** The application uses natural language processing (NLP) and machine learning algorithms to analyze code changes, providing insights into potential issues or improvements.
-2. **User-Friendly Interface:** A simple and intuitive web interface allows users to create pull requests easily without needing extensive technical knowledge.
-3. **Integration with GitHub:** The application seamlessly integrates with GitHub, making it easy for developers to submit their changes directly from the web.
+Issue-to-PR AI is a web-based tool designed to facilitate the process of converting user issues into pull requests for open-source projects. It automates parts of the issue creation and review workflow, making it more efficient for teams.
 
 ## Features
 
-- **Code Analysis:** Analyzes code changes for potential issues or improvements.
-- **Pull Request Submission:** Easy submission of pull requests via the web interface.
-- **User Authentication:** Supports user authentication using GitHub OAuth.
-- **Real-time Updates:** Provides real-time updates on the analysis results.
+1. **Automatic Pull Request Creation**:
+   - Automatically generates a new branch from the base branch.
+   - Copies the relevant details from the user's issue ticket.
+   - Adds the appropriate labels based on the issue type (e.g., bug, enhancement).
+   - Mentions the project maintainers or responsible parties.
+
+2. **Review Workflow Automation**:
+   - Allows multiple reviewers to comment on and discuss the PR.
+   - Provides a simple interface for approving or rejecting reviews.
+   - Automatically closes the issue when approved by all required reviewers.
+
+3. **User Interface Customization**:
+   - Allows customization of the user interface with various themes and layouts.
+   - Integrates with popular design frameworks like Bootstrap, Materialize, or Tailwind CSS.
+
+4. **Security Measures**:
+   - Ensures that only authenticated users can create issues and PRs.
+   - Implements secure authentication and authorization mechanisms using JWT tokens.
 
 ## File Structure
 
-The project is structured as follows:
-
 ```
-repos/
+issue-to-pr/
 ├── app.js
 ├── contact.html
-├── Contact.html
 ├── index.html
-├── Login.html
-└── navbar.js
-└── script.js
-└── signup.html
+├── navbar.js
+├── script.js
+├── signup.html
 └── style.css
 ```
 
-### How it Works
+## How it Works
 
-1. **Code Analysis:**
-   - The `app.js` file sets up an Express server and defines routes for user-related operations.
-   - The `/users` route handles HTTP requests to create or retrieve user profiles.
+1. **User Sign-Up**:
+   - Users can sign up using the provided form.
+   - Once signed up, they are automatically redirected to the homepage.
 
-2. **Pull Request Submission:**
-   - The `index.html` file contains the main page of the application, including a form for submitting pull requests.
-   - The `script.js` file manages the form submission process and communicates with the server using AJAX.
+2. **Issue Creation**:
+   - Users navigate to the issue creation page by clicking on the "Create Issue" button.
+   - They fill out the required fields such as title, description, and labels.
+   - The form is submitted, and the issue is created in the issue tracker of the project.
 
-3. **User Authentication:**
-   - The `signup.html` file allows users to register and log in to the application.
-   - The `navbar.js` file handles the navigation links on the main page, which are dynamically added based on user authentication status.
+3. **Automatic Pull Request Creation**:
+   - When the issue is created, a new branch is automatically generated from the base branch.
+   - The relevant details are copied from the user's issue ticket.
+   - Labels are added based on the issue type.
+   - Mentions to the project maintainers or responsible parties are added.
 
-4. **Real-time Updates:**
-   - The application uses server-side rendering (SSR) to ensure that the interface is rendered quickly even when the analysis results are being fetched from the server.
-   - Real-time updates can be achieved by periodically fetching new data from the server and updating the UI accordingly.
+4. **Review Workflow**:
+   - Multiple reviewers can comment on and discuss the PR.
+   - They provide feedback, approve or reject the reviews.
+   - The PR is automatically closed when approved by all required reviewers.
+
+5. **User Interface Customization**:
+   - Users can customize the user interface with various themes and layouts.
+   - They integrate with popular design frameworks like Bootstrap, Materialize, or Tailwind CSS.
+
+6. **Security Measures**:
+   - Ensures that only authenticated users can create issues and PRs.
+   - Implements secure authentication and authorization mechanisms using JWT tokens.
 
 ## Usage Instructions
 
-1. **Install Dependencies:**
-   ```bash
-   npm install express axios
+1. Clone the repository to your local machine:
+   ```sh
+   git clone https://github.com/yourusername/issue-to-pr.git
    ```
 
-2. **Run the Server:**
-   ```bash
-   node app.js
+2. Install the dependencies:
+   ```sh
+   cd issue-to-pr
+   npm install
    ```
 
-3. **Access the Application:**
-   Open a web browser and navigate to `http://localhost:3000`.
+3. Start the server:
+   ```sh
+   npm start
+   ```
 
-4. **Create a Pull Request:**
-   Use the provided form on the main page to submit your code changes.
+4. Open your web browser and navigate to `http://localhost:3000` to access the Issue-to-PR AI.
 
-5. **Login and Sign Up:**
-   Navigate to the appropriate pages to create an account and log in using GitHub OAuth.
+5. Sign up for an account by clicking on the "Sign Up" button.
 
-6. **Real-time Updates:**
-   The application will automatically update the analysis results as they are available from the server.
+6. Create an issue by filling out the form in the "Create Issue" page.
 
-By following these steps, you can effectively use Issue-to-PR AI to improve your workflow and enhance the quality of your code contributions.
+7. Review the PR created from the issue ticket.
+
+8. Approve or reject reviews to complete the pull request workflow.
+
+9. Customize the user interface with various themes and layouts.
+
+10. Use secure authentication and authorization mechanisms to ensure that only authenticated users can create issues and PRs.
