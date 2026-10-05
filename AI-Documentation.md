@@ -1,65 +1,96 @@
-FILE: repos\issue-to-pr\README.md
+### GitHub Wiki Page for Issue-to-PR AI
 
-# Project Overview
+---
 
-This is a simple prototype application built using Express.js and React for web development. The project includes features such as user registration, contact form submission, and a basic navigation bar.
+#### **Project Overview**
 
-### Features
+Issue-to-PR AI is an AI-powered tool designed to automate the process of creating pull requests for open-source projects. This project includes a frontend web application and a backend API to facilitate user interactions and request creation.
 
-1. **User Registration**
-   - Users can sign up by providing their name and email.
-   - Upon successful registration, users are redirected to the home page.
+**Key Features:**
+1. **User Interface (UI):**
+   - A clean, intuitive interface that allows users to submit issues or create pull requests.
+   - Navigation links to different sections of the site (Home, About Us, Contact Us).
 
-2. **Contact Form Submission**
-   - Users can submit a contact form with their name, email, and contact number.
-   - The submitted data is sent to a server for processing (not implemented in this example).
+2. **Backend Integration:**
+   - An API for sending requests to the GitHub API to manage pull requests and issues.
+   - Ability to interact with user profiles on GitHub.
 
-3. **Navigation Bar**
-   - A simple navigation bar is displayed on the homepage with links to Home, About, and Contact Us.
+3. **Security:**
+   - Implement secure authentication mechanisms to protect user data.
+   - Encrypt communication between the frontend and backend to maintain privacy.
 
-### File Structure
+4. **Performance:**
+   - Optimize the performance of the application for faster loading times.
+   - Use caching techniques to reduce database queries.
+
+5. **Scalability:**
+   - Design the application to scale as more users and projects are added.
+
+#### **File Structure**
 
 ```
-project/
+issue-to-pr/
 ├── app.js
 ├── contact.html
 ├── index.html
 ├── navbar.js
-├── script.js
+└── script.js
 └── signup.html
-├── style.css
-├── README.md
+└── style.css
 ```
 
 ### How it Works
 
-1. **Server Setup**:
-   - The `app.js` file sets up the Express server and routes for user registration, contact form submission, and navigation.
+1. **User Registration:**
+   - Users can sign up to create a new account or log in if they already have one.
 
-2. **Client-Side Components**:
-   - The `signup.html`, `contact.html`, `index.html`, `navbar.js`, and `script.js` files are used to create the user interface.
-   - The `navbar.js` file dynamically loads a navigation bar into the HTML body.
-   - The `script.js` file contains any JavaScript logic needed for the application.
+2. **Issue Submission:**
+   - Users can submit an issue by filling out the form on the homepage.
+   - The form sends data to the backend API for processing and creation of issues.
+
+3. **Pull Request Creation:**
+   - When an issue is submitted, users can choose whether to create a pull request based on the feedback provided.
+   - If they decide to create a PR, they can fill out additional details such as a title and description.
+
+4. **API Interaction:**
+   - The backend API communicates with the GitHub API to perform actions like creating issues and pull requests.
+   - It uses the `axios` library for making HTTP requests.
+
+5. **Security Measures:**
+   - Implement measures such as HTTPS, OAuth authentication, and encryption to protect user data.
+   - Use secure coding practices to prevent common security vulnerabilities.
 
 ### Usage Instructions
 
-1. **Clone the Repository**:
-   ```sh
-   git clone https://github.com/your-username/issue-to-pr.git
-   ```
+1. **Installation:**
+   - Clone the repository from GitHub:
+     ```sh
+     git clone https://github.com/yourusername/issue-to-pr.git
+     ```
 
-2. **Install Dependencies**:
-   ```sh
-   cd issue-to-pr
-   npm install
-   ```
+2. **Dependencies:**
+   - Install Node.js and npm (Node Package Manager).
+   - Navigate to the project directory and install dependencies:
+     ```sh
+     cd issue-to-pr
+     npm install
+     ```
 
-3. **Start the Server**:
-   ```sh
-   node app.js
-   ```
+3. **Backend Configuration:**
+   - Configure the backend API to connect with your GitHub account.
+   - Ensure that the server is running on `http://localhost:3000`.
 
-4. **Open the Application in a Browser**:
-   - Navigate to `http://localhost:3000` in your web browser.
+4. **Frontend Development:**
+   - Open the `index.html` file in a web browser to view the application.
+   - Use the provided HTML files (`signup.html`, `contact.html`) to customize the user interface.
 
-This project provides a basic example of a web application using Express.js and React, allowing users to register and contact through a form.
+5. **Running the Application:**
+   - Start the backend server:
+     ```sh
+     npm start
+     ```
+   - Access the frontend at `http://localhost:3000`.
+
+By following these steps, you can successfully set up and run the Issue-to-PR AI application on your local machine.
+
+---
