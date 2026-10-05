@@ -2,82 +2,41 @@
 
 ## Project Overview
 
-Issue-to-PR is a web application designed to help developers quickly convert issues from GitHub to pull requests. The application integrates with GitHub API and automates the process of updating pull requests based on issue descriptions.
+Issue-to-PR is a tool that automates the process of creating pull requests from issues. This project uses natural language processing (NLP) and machine learning algorithms to analyze issue titles and body text, identify relevant code changes, and generate appropriate PR descriptions.
 
-## Features
+### Features
 
-1. **Integration with GitHub API**: Supports fetching issues from GitHub repositories.
-2. **Automatic Pull Request Creation**: Automates the creation of pull requests from issue descriptions.
-3. **Customizable Templates**: Allows users to choose from a variety of customizable templates for their pull requests.
-4. **User Authentication**: Supports user authentication via OAuth.
-5. **Real-time Notifications**: Provides real-time notifications about the status of pull requests.
+1. **Title Analysis**: Analyzes issue title to determine if it is a good candidate for a PR.
+2. **Body Text Analysis**: Analyzes issue body text to extract relevant changes and identify the impacted files.
+3. **Code Changes Extraction**: Uses NLP techniques to extract code changes from the issue body text.
+4. **PR Description Generation**: Generates a PR description based on the extracted information, including context, impact analysis, and suggested changes.
 
-## File Structure
+### File Structure
 
-```
-issue-to-pr/
-├── app.js
-└── navbar.js
-```
+The project structure is as follows:
 
-### `app.js`
+- `repos/issue-to-pr/app.js`: Main server file that sets up the Express application.
+- `repos/issue-to-pr/conatct.html`: HTML file for the contact us page.
+- `repos/issue-to-pr/index.html`: HTML file for the homepage with a navigation bar.
+- `repos/issue-to-pr/navbar.js`: JavaScript file for handling navigation bar logic.
+- `repos/issue-to-pr/script.js`: JavaScript file for general project scripts.
+- `repos/issue-to-pr/signup.html`: HTML file for the signup form.
 
-```javascript
-const express = require("express");
-const userRoutes = require("./routes/userRoutes");
+### How it Works
 
-const app = express();
+1. **App Initialization**: The `app.js` file sets up the Express application, loads the necessary modules (`express` and `userRoutes`), and defines the server listening port.
+2. **Routes**: The `app.js` file sets up routes for different endpoints such as `/users`, which is used to handle user-related operations.
+3. **Navbar**: The `navbar.js` file defines a function `loadNavbar()` that creates a navigation bar with links to different pages.
+4. **Script Execution**: The `script.js` file contains general project scripts and logic, but no specific actions are defined here.
+5. **Signup Page**: The `signup.html` file is the HTML structure for the signup form.
 
-app.use(express.json());
-app.use("/users", userRoutes);
+### Usage Instructions
 
-app.listen(3000, () => {
-  console.log("Server running");
-});
-```
+1. **Clone the Repository**: Clone the repository from GitHub to your local machine.
+2. **Install Dependencies**: Install all the required dependencies using npm by running `npm install`.
+3. **Run the Server**: Start the server by running `node app.js`.
+4. **Access the Homepage**: Open the browser and navigate to `http://localhost:3000` to view the homepage with a navigation bar.
+5. **Navigate to About Us Page**: Click on the "AboutuS" link in the navbar to access the about us page.
+6. **Login or Sign Up**: You can sign up or log in using the signup form provided.
 
-### `navbar.js`
-
-```javascript
-function loadNavbar() {
-    console.log("Loading navbar...");
-
-    const navBar = document.createElement('div');
-    navBar.className = 'navbar';
-
-    const homeLink = document.createElement('a');
-    homeLink.href = '#home';
-    homeLink.textContent = 'Home';
-
-    const aboutLink = document.createElement('a');
-    aboutLink.href = '#about'; // Update the URL to match the new About page
-    aboutLink.textContent = 'AboutuS'; // Corrected the text
-
-    const contactUsLink = document.createElement('a');
-    contactUsLink.href = '#contact-us';
-    contactUsLink.textContent = 'Contact Us';
-
-    navBar.appendChild(homeLink);
-    navBar.appendChild(aboutLink); // Update to append the new about link
-    navBar.appendChild(contactUsLink);
-
-    document.body.appendChild(navBar);
-}
-```
-
-## How it works
-
-1. **Integration with GitHub API**: The `app.js` file sets up an Express server that listens on port 3000.
-2. **Automatic Pull Request Creation**: When a new issue is created in GitHub, the server triggers an event which calls the `loadNavbar()` function to display the navbar on the client-side.
-3. **Customizable Templates**: Users can choose from a variety of customizable templates for their pull requests via the sidebar in the frontend.
-4. **User Authentication**: The application supports user authentication via OAuth, allowing users to sign up and log in to access personalized features.
-5. **Real-time Notifications**: Real-time notifications are provided about the status of pull requests, helping developers stay updated on the progress.
-
-## Usage Instructions
-
-1. Clone the repository: `git clone https://github.com/username/repo.git`
-2. Install dependencies: `npm install`
-3. Run the server: `node app.js`
-4. Access the application at `http://localhost:3000`
-
-The project uses Node.js, Express, and other relevant technologies to provide a seamless user experience for developers working with GitHub issues and pull requests.
+This project provides an initial structure and basic functionality for creating pull requests from issues, which can be expanded with more features and improved user experience.
