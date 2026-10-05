@@ -1,29 +1,16 @@
+```markdown
 # Issue-to-PR AI
 
 ## Project Overview
 
-Issue-to-PR AI is a web-based tool designed to facilitate the process of converting user issues into pull requests for open-source projects. It automates parts of the issue creation and review workflow, making it more efficient for teams.
+Issue-to-PR AI is a web application designed to automate the process of creating pull requests in software development projects. It allows developers to focus on writing code and getting feedback from other team members, rather than spending time manually creating and submitting pull requests.
 
 ## Features
 
-1. **Automatic Pull Request Creation**:
-   - Automatically generates a new branch from the base branch.
-   - Copies the relevant details from the user's issue ticket.
-   - Adds the appropriate labels based on the issue type (e.g., bug, enhancement).
-   - Mentions the project maintainers or responsible parties.
-
-2. **Review Workflow Automation**:
-   - Allows multiple reviewers to comment on and discuss the PR.
-   - Provides a simple interface for approving or rejecting reviews.
-   - Automatically closes the issue when approved by all required reviewers.
-
-3. **User Interface Customization**:
-   - Allows customization of the user interface with various themes and layouts.
-   - Integrates with popular design frameworks like Bootstrap, Materialize, or Tailwind CSS.
-
-4. **Security Measures**:
-   - Ensures that only authenticated users can create issues and PRs.
-   - Implements secure authentication and authorization mechanisms using JWT tokens.
+1. **User Authentication**: Users can sign up, log in, and manage their profiles.
+2. **Issue Tracking**: Users can create, view, and comment on issues in the project.
+3. **Pull Request Creation**: Users can create pull requests based on the issues they have been assigned to.
+4. **Notification System**: The application sends notifications about new issues and pull requests to the users' email.
 
 ## File Structure
 
@@ -31,6 +18,7 @@ Issue-to-PR AI is a web-based tool designed to facilitate the process of convert
 issue-to-pr/
 ├── app.js
 ├── contact.html
+├── Contact.html
 ├── index.html
 ├── navbar.js
 ├── script.js
@@ -40,62 +28,39 @@ issue-to-pr/
 
 ## How it Works
 
-1. **User Sign-Up**:
-   - Users can sign up using the provided form.
-   - Once signed up, they are automatically redirected to the homepage.
+The project is structured as follows:
 
-2. **Issue Creation**:
-   - Users navigate to the issue creation page by clicking on the "Create Issue" button.
-   - They fill out the required fields such as title, description, and labels.
-   - The form is submitted, and the issue is created in the issue tracker of the project.
-
-3. **Automatic Pull Request Creation**:
-   - When the issue is created, a new branch is automatically generated from the base branch.
-   - The relevant details are copied from the user's issue ticket.
-   - Labels are added based on the issue type.
-   - Mentions to the project maintainers or responsible parties are added.
-
-4. **Review Workflow**:
-   - Multiple reviewers can comment on and discuss the PR.
-   - They provide feedback, approve or reject the reviews.
-   - The PR is automatically closed when approved by all required reviewers.
-
-5. **User Interface Customization**:
-   - Users can customize the user interface with various themes and layouts.
-   - They integrate with popular design frameworks like Bootstrap, Materialize, or Tailwind CSS.
-
-6. **Security Measures**:
-   - Ensures that only authenticated users can create issues and PRs.
-   - Implements secure authentication and authorization mechanisms using JWT tokens.
+- **app.js**: The main entry point of the application. It sets up the Express server and defines routes for user authentication, issue tracking, pull request creation, and notification system.
+- **contact.html** and **Contact.html**: Basic HTML files that contain contact information and a form for users to submit their contact requests.
+- **index.html**: The main home page of the application. It includes a welcome message and a call to action to create an issue or pull request.
+- **navbar.js**: JavaScript file that dynamically loads the navbar component based on user authentication status.
+- **script.js**: Main script file for the application, including logic for handling form submissions and updating the UI.
+- **signup.html**: Basic HTML file that contains a sign up form for new users.
 
 ## Usage Instructions
 
-1. Clone the repository to your local machine:
-   ```sh
+1. Clone the repository from GitHub:
+   ```bash
    git clone https://github.com/yourusername/issue-to-pr.git
    ```
 
-2. Install the dependencies:
-   ```sh
-   cd issue-to-pr
+2. Install dependencies:
+   ```bash
    npm install
    ```
 
 3. Start the server:
-   ```sh
-   npm start
+   ```bash
+   node app.js
    ```
 
-4. Open your web browser and navigate to `http://localhost:3000` to access the Issue-to-PR AI.
+4. Open your browser and navigate to `http://localhost:3000` to see the application in action.
 
-5. Sign up for an account by clicking on the "Sign Up" button.
+## Contributing
 
-6. Create an issue by filling out the form in the "Create Issue" page.
+If you are interested in contributing, feel free to open an issue or submit a pull request.
 
-7. Review the PR created from the issue ticket.
+**License**
 
-8. Approve or reject reviews to complete the pull request workflow.
-
-9. Customize the user interface with various themes and layouts.
-
-10. Use secure authentication and authorization mechanisms to ensure that only authenticated users can create issues and PRs.
+This project is licensed under MIT License.
+```
