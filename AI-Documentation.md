@@ -1,66 +1,66 @@
-```markdown
-# Issue-to-PR AI
+# issue-to-pr
 
 ## Project Overview
 
-Issue-to-PR AI is a web application designed to automate the process of creating pull requests in software development projects. It allows developers to focus on writing code and getting feedback from other team members, rather than spending time manually creating and submitting pull requests.
+The `issue-to-pr` project is a simple web application designed to facilitate the process of converting issues into pull requests (PRs) on various platforms. It includes features such as login and signup for users, navigation links, and basic form submissions.
 
 ## Features
 
-1. **User Authentication**: Users can sign up, log in, and manage their profiles.
-2. **Issue Tracking**: Users can create, view, and comment on issues in the project.
-3. **Pull Request Creation**: Users can create pull requests based on the issues they have been assigned to.
-4. **Notification System**: The application sends notifications about new issues and pull requests to the users' email.
+- **Login**: Users can log in using their credentials.
+- **Signup**: New users can sign up with a username and password.
+- **Home Page**: Displayed upon successful login.
+- **About Us**: Information about the project and its purpose.
+- **Contact Us**: Contact page for user inquiries.
 
 ## File Structure
 
+The project is organized as follows:
+
 ```
-issue-to-pr/
-├── app.js
-├── contact.html
-├── Contact.html
-├── index.html
-├── navbar.js
-├── script.js
-├── signup.html
+repos/
+├── issue-to-pr/
+│   ├── app.js
+│   ├── contact.html
+│   ├── index.html
+│   ├── Login.html
+│   ├── navbar.js
+│   ├── script.js
+│   └── signup.html
 └── style.css
 ```
 
-## How it Works
+## How It Works
 
-The project is structured as follows:
+1. **Login and Signup**: The `login` route handles user login, while the `signup` route allows new users to create an account.
 
-- **app.js**: The main entry point of the application. It sets up the Express server and defines routes for user authentication, issue tracking, pull request creation, and notification system.
-- **contact.html** and **Contact.html**: Basic HTML files that contain contact information and a form for users to submit their contact requests.
-- **index.html**: The main home page of the application. It includes a welcome message and a call to action to create an issue or pull request.
-- **navbar.js**: JavaScript file that dynamically loads the navbar component based on user authentication status.
-- **script.js**: Main script file for the application, including logic for handling form submissions and updating the UI.
-- **signup.html**: Basic HTML file that contains a sign up form for new users.
+2. **Navigation Links**: The `navbar.js` file dynamically loads a navigation bar with links to different pages.
+
+3. **Form Submissions**: Forms in the application handle basic input validation and submission to the respective routes (`login`, `signup`).
+
+4. **Stylesheet**: The `style.css` file provides styles for the various components of the application, such as form fields, buttons, and background colors.
 
 ## Usage Instructions
 
-1. Clone the repository from GitHub:
-   ```bash
+1. Clone the repository:
+   ```sh
    git clone https://github.com/yourusername/issue-to-pr.git
    ```
 
-2. Install dependencies:
-   ```bash
+2. Navigate to the project directory:
+   ```sh
+   cd issue-to-pr
+   ```
+
+3. Install dependencies:
+   ```sh
    npm install
    ```
 
-3. Start the server:
-   ```bash
-   node app.js
+4. Start the server:
+   ```sh
+   npm start
    ```
 
-4. Open your browser and navigate to `http://localhost:3000` to see the application in action.
+5. Open your web browser and navigate to `http://localhost:3000` to see the application in action.
 
-## Contributing
-
-If you are interested in contributing, feel free to open an issue or submit a pull request.
-
-**License**
-
-This project is licensed under MIT License.
-```
+This project provides a basic framework for building a user-friendly tool for issue-to-pr conversion, which can be expanded with additional features as needed.
